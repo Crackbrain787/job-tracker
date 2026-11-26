@@ -1,0 +1,147 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+#root {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.stat-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    flex: 0 0 180px;
+}
+
+.stat-card span {
+    font-size: 14px;
+    color: #666;
+}
+
+.stat-card strong {
+    font-size: 28px;
+    color: rgb(175, 22, 22);
+}
+
+.stats-list {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.application-stats {
+    margin-bottom: 32px;
+}
+
+.application-stats h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 24px;
+}
+
+.application-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.application-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.application-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+.application-card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+.application-card p {
+    margin: 0 0 8px;
+}
+.application-status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.status-invitation {
+    color: #166534;
+    background: #dcfce7;
+}
+.status-rejected {
+  color: #c52424;
+  background: #df5252;
+}
+.status-response {
+  color: #3e23d8;
+  background: #86a0da;
+}
+.status-noResponse {
+  color: #464649;
+  background: #bcd3c4;
+}
+
+.application-date {
+    color: #666;
+    font-size: 14px;
+}
+.application-vacancy {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 500;
+}
+@media (max-width: 900px) {
+    .application-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .application-list {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .stats-list {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        flex: none;
+    }
+}
+.filter-button {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+}
+
+.filter-button.active {
+    background: #222;
+    color: white;
+}
