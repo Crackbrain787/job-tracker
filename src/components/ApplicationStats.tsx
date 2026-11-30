@@ -24,24 +24,53 @@ import { filterApplicationsByDate } from "../utils/filterApplicationsByDate";
 import { PeriodFilter } from "./PeriodFilter";
 import type { PeriodType } from "../utils/getDateRange";
 import { getDateRange } from "../utils/getDateRange";
+import type { ApplicationEvent} from "../types/applicationEvent";
+import { filterEventsByDate, getInterviewStats } from "../utils/applicationEventStats";
 
 interface ApplicationStatsProps {
     applications: Application[];
+    events: ApplicationEvent[];
 }
 
 export const ApplicationStats = ({
-    applications
+    applications, events
 }: ApplicationStatsProps) => {
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
     const [selectedPeriod, setSelectedPeriod] = useState<PeriodType | null>(null);
-    const isValidPeriod = startDate && endDate && startDate <= endDate;
+
+    const isValidPeriod = Boolean(startDate && endDate && startDate <= endDate);
 
     const periodApplications =
     isValidPeriod
         ? filterApplicationsByDate(applications, startDate, endDate)
         : [];
 
+    const periodEvents = isValidPeriod
+        ? filterEventsByDate(events, startDate, endDate)
+        : [];
+
+    const interviewStats = {
+        hr: getInterviewStats(
+            periodEvents,
+            events,
+            "hr_interview_invited",
+            "hr_interview_completed"
+        ),
+        technical: getInterviewStats(
+            periodEvents,
+            events,
+            "technical_interview_invited",
+            "technical_interview_completed"
+        ),
+        final: getInterviewStats(
+            periodEvents,
+            events,
+            "final_interview_invited",
+            "final_interview_completed"
+        )
+    };
+    
     const invitationCount = getApplicationCount(applications, "invitation");
     const rejectedCount = getApplicationCount(applications, "rejected");
 
@@ -126,6 +155,51 @@ export const ApplicationStats = ({
                     <StatCard
                     label="Отказов за период"
                     value={getApplicationCount(periodApplications, "rejected")}
+                    />
+                    <StatCard
+                    label="Приглашения на HR"
+                    value={interviewStats.hr.invited}
+                    />
+                    <StatCard
+                    label="Завершённые HR-собеседования"
+                    value={interviewStats.hr.completed}
+                    />
+                    <StatCard
+                    label="Конверсия HR"
+                    displayValue={interviewStats.hr.conversion === null 
+                        ? "Нет данных" 
+                        : `${interviewStats.hr.conversion.toFixed(1)}%`
+                    }
+                    />
+                    <StatCard
+                    label="Приглашения на техничку"
+                    value={interviewStats.technical.invited}
+                    />
+                    <StatCard
+                    label="Завершённые технические собеседования"
+                    value={interviewStats.technical.completed}
+                    />
+                    <StatCard
+                    label="Конверсия технического собеседования"
+                    displayValue={interviewStats.technical.conversion === null 
+                        ? "Нет данных" 
+                        : `${interviewStats.technical.conversion.toFixed(1)}%`
+                    }
+                    />
+                    <StatCard
+                    label="Приглашения на финальное интервью"
+                    value={interviewStats.final.invited}
+                    />
+                    <StatCard
+                    label="Завершённые финальные интервью"
+                    value={interviewStats.final.completed}
+                    />
+                    <StatCard
+                    label="Конверсия финальных интервью"
+                    displayValue={interviewStats.final.conversion === null 
+                        ? "Нет данных" 
+                        : `${interviewStats.final.conversion.toFixed(1)}%`
+                    }
                     />
             <ResponsiveContainer width="100%" height={300}>
                <LineChart data={periodWeeklyData}>

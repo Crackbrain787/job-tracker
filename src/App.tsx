@@ -128,7 +128,7 @@ const handleUpdateEvent = (updateEvent: ApplicationEvent) => {
     onAdd={handleAddApplication}
     />
 
-      <ApplicationStats applications={applications} />
+      <ApplicationStats applications={applications} events={events} />
 
       {applicationsError || eventsError ? (
   <div>
