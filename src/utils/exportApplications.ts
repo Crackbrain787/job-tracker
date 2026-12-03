@@ -1,6 +1,7 @@
 import type { Application } from "../types/application";
 import { statusLabels } from "./applicationStatus";
 
+
 export const exportApplications = (applications: Application[]) => {
 
 const escapeCsvValue = (value: string): string => {

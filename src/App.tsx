@@ -10,6 +10,7 @@ import type { ApplicationEvent, ApplicationEventType  } from "./types/applicatio
 import { loadInitialData } from "./utils/loadInitialData";
 import { saveApplications } from "./utils/saveApplications";
 import { saveEvents } from "./utils/saveEvents";
+import { exportApplicationsToExcel } from "./utils/exportApplicationsToExcel";
 
 function App() {
   const[filter, setFilter] = useState<ApplicationFilterValue>(`all`);
@@ -168,6 +169,13 @@ const handleUpdateEvent = (updateEvent: ApplicationEvent) => {
 />
 <button onClick={() => exportApplications(applications)}>
   Экспорт откликов (CSV)
+</button>
+
+<button
+  type="button"
+  onClick={() => exportApplicationsToExcel(applications, events)}
+>
+  Экспорт откликов и событий (Excel)
 </button>
 
       <ApplicationFilter value = {filter} onChange={setFilter}/>
