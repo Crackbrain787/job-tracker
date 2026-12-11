@@ -20,29 +20,43 @@ export const PeriodFilter = ({startDate, endDate,  onStartDateChange, onEndDateC
 
     return (
         <div className="period-filter">
-            <div>
-                <button className={selectedPeriod === "7days" ? "active" : ""} type="button" onClick={() => onPeriodChange("7days") }>
+            <div className="period-filter__presets">
+                <button className={`app-button app-button--secondary ${selectedPeriod === "7days" ? "active" : ""}`} 
+                type="button" 
+                onClick={() => onPeriodChange("7days") }>
                     7 дней
                 </button>
-                <button className={selectedPeriod === "14days" ? "active" : ""} type="button" onClick={() => onPeriodChange("14days")}>
+                <button className={`app-button app-button--secondary ${selectedPeriod === "14days" ? "active" : ""}`}
+                type="button" 
+                onClick={() => onPeriodChange("14days")}>
                     14 дней
                 </button>
-                <button className={selectedPeriod === "30days" ? "active" : ""} type="button" onClick={() => onPeriodChange("30days")}>
+                <button className={`app-button app-button--secondary ${selectedPeriod === "30days" ? "active" : ""}`} 
+                type="button" 
+                onClick={() => onPeriodChange("30days")}>
                     30 дней
                 </button>
-                <button className={selectedPeriod === "currentMonth" ? "active" : ""} type="button" onClick={() => onPeriodChange("currentMonth")}>
+                <button className={`app-button app-button--secondary ${selectedPeriod === "currentMonth" ? "active" : ""}`} 
+                type="button" 
+                onClick={() => onPeriodChange("currentMonth")}>
                     Текущий месяц
                 </button>
-                <button className={selectedPeriod === "previousMonth" ? "active" : ""} type="button" onClick={() => onPeriodChange("previousMonth")}>
+                <button className={`app-button app-button--secondary ${selectedPeriod === "previousMonth" ? "active" : ""}`}
+                type="button" 
+                onClick={() => onPeriodChange("previousMonth")}>
                     Предыдущий месяц
                 </button>
             </div>
-                <button type="button" onClick={onReset}>
+                <button 
+                className="app-button app-button--secondary"
+                type="button" 
+                onClick={onReset}>
                     Сбросить период
                 </button>
            <label>
             Начало периода
             <input
+            className="period-filter__date-input"
             max={maxDate} 
             type="date"
             value={startDate}
@@ -51,6 +65,7 @@ export const PeriodFilter = ({startDate, endDate,  onStartDateChange, onEndDateC
            <label>
             Конец периода
             <input
+            className="period-filter__date-input"
             max={maxDate} 
             type="date"
             value={endDate}

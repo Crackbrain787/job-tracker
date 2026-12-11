@@ -17,20 +17,27 @@ export const ApplicationForm = ({onAdd}: ApplicationFormProps) => {
 
 
     return (
-        <div>
-            <p>Форма добавления заявки</p>
-            <input 
+        <div className="application-form">
+            <h2
+            className="application-form__title"
+            >Форма добавления отклика</h2>
+            <input
+            className="app-input" 
             value={company}
             onChange={(event) => setCompany(event.target.value)}
             placeholder="Название компании" />
-            <input value={vacancy}
+            <input
+            className="app-input" 
+            value={vacancy}
             onChange={(event) => setVacancy(event.target.value)}
             placeholder="Название вакансии" />
-            <input type="date"
+            <input
+            className="app-input" 
+            type="date"
             value={appliedAt} 
             onChange={(event) => {setAppliedAt(event.target.value); setError('')}}/>
             {error && <p>{error}</p>}
-            <button  disabled={!company.trim() || !vacancy.trim() || !appliedAt}
+            <button className="app-button app-button--primary" disabled={!company.trim() || !vacancy.trim() || !appliedAt}
             onClick={() => {
                 if (!isValidDate(appliedAt)) {
             setError('Введи корректную дату')
@@ -49,7 +56,7 @@ if (appliedAt > today) {
 setError('');
             onAdd(company, vacancy, appliedAt); setCompany(''); setVacancy(''); setAppliedAt('');}
                 }>
-                Добавить заявку
+                Добавить отклик
             </button>
         </div>
     )

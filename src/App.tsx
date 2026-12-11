@@ -11,6 +11,7 @@ import { loadInitialData } from "./utils/loadInitialData";
 import { saveApplications } from "./utils/saveApplications";
 import { saveEvents } from "./utils/saveEvents";
 import { exportApplicationsToExcel } from "./utils/exportApplicationsToExcel";
+import AppLayout from "./layout/AppLayout";
 
 function App() {
   const[filter, setFilter] = useState<ApplicationFilterValue>(`all`);
@@ -123,8 +124,8 @@ const handleUpdateEvent = (updateEvent: ApplicationEvent) => {
 }
 
   return (
-    <>
-       
+    <AppLayout>
+    
       <ApplicationForm 
     onAdd={handleAddApplication}
     />
@@ -160,23 +161,30 @@ const handleUpdateEvent = (updateEvent: ApplicationEvent) => {
     </button>
   </div>
 ): null}
-
+<div className="app-data-controls">
 <input
+  className="app-search"
   type="text"
   value={searchQuery}
   onChange={event => setSearchQuery(event.target.value)}
   placeholder="Поиск по компании или вакансии"
 />
-<button onClick={() => exportApplications(applications)}>
+<div className="app-export-actions">
+<button
+className="app-button app-button--secondary" 
+onClick={() => exportApplications(applications)}>
   Экспорт откликов (CSV)
 </button>
 
 <button
+  className="app-button app-button--secondary"
   type="button"
   onClick={() => exportApplicationsToExcel(applications, events)}
 >
   Экспорт откликов и событий (Excel)
 </button>
+</div>
+</div>
 
       <ApplicationFilter value = {filter} onChange={setFilter}/>
 
@@ -194,7 +202,8 @@ const handleUpdateEvent = (updateEvent: ApplicationEvent) => {
 
       <ApplicationList applications={sortedApplications} onDelete={handleDeleteApplication} onUpdate={handleUpdateApplication} totalApplicationsCount={applications.length} searchQuery={searchQuery} events={events}
 onAddEvent={handleAddEvent} onDeleteEvent={handleDeleteEvent} onUpdateEvent={handleUpdateEvent}/>
-    </>
+    
+    </AppLayout>
   )
 }
 

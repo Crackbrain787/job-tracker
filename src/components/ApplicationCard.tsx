@@ -7,6 +7,7 @@ import type { ApplicationEvent, ApplicationEventType } from "../types/applicatio
 import { eventLabels } from "../utils/applicationEventLabels";
 import { getLocalDate } from "../utils/getLocalDate";
 import { MIN_YEAR } from "../constants/dateConstants";
+import { isPendingTooLong } from "../utils/applicationStats";
 
 interface ApplicationCardProps {
     application: Application;
@@ -47,6 +48,9 @@ export const ApplicationCard = ({application, onDelete, onUpdate, events, onAddE
     setEditingEventId(null);
 };
 
+const hasNoResponse = isPendingTooLong(application, 3);
+const statusClass = hasNoResponse ? 'status-noResponse' : `status-${application.status}`;
+
     return (
         <div className="application-card">
             {isEditing ? (
@@ -77,6 +81,7 @@ export const ApplicationCard = ({application, onDelete, onUpdate, events, onAddE
     </select>
 {error && <p role="alert">{error}</p>}
     <button
+    className="app-button app-button--primary"
     type="button"
     onClick={() => 
         {if (!company.trim() || !vacancy.trim() || !appliedAt) {
@@ -113,6 +118,7 @@ setError('');
     setIsEditing(false);}}>Сохранить</button>
 
     <button
+    className="app-button app-button--secondary"
     type="button"
     onClick={() => {
     setError('');
@@ -126,18 +132,27 @@ setError('');
     </div>
 ) : (
     <div>
+        <div className="application-card__header">
+            <div className="application-card__main-info">
         <h3>{application.company}</h3>
         <p className="application-vacancy">{application.vacancy}</p>
+            </div>
+            <div className="application-card__meta">
         <p className="application-date">
             {formatDate(application.appliedAt)}
         </p>
-        <p className={`application-status status-${application.status}`}>
-            {statusLabels[application.status]}
+        <p className={`application-status ${statusClass}`}>
+           {hasNoResponse ? 'Нет ответа' : statusLabels[application.status]}
         </p>
-        <h4>История событий</h4>
-        <ul>
+            </div>
+        </div>
+        <div className="application-card__events">
+        <h4 className="application-card__events-title">
+            История событий
+        </h4>
+        <ul className="application-card__events-list">
     {applicationEvents.map(event => (
-        <li key={event.id}>
+        <li key={event.id} className ="application-event">
              
             
             {isAddingEvent === false && editingEventId === event.id ? (
@@ -159,6 +174,7 @@ setError('');
 />
 {editEventError && <p role="alert">{editEventError}</p>}
 <button
+    className="app-button app-button--secondary"
     type="button"
     onClick={() => {
         resetEditEventForm();
@@ -167,6 +183,7 @@ setError('');
     Отмена
 </button>
 <button
+    className="app-button app-button--primary"
     type="button"
     onClick={() => {
         if (!isValidDate(editingEventDate)) {
@@ -199,23 +216,33 @@ if (editingEventDate > today) {
 </>
 ) : editingEventId === null && isAddingEvent === false ? (
     <>
-    <button onClick={ () => onDeleteEvent(event.id)}>
-                 Удалить
-            </button>
-            <button
-    onClick={() => {
-        setEditEventError('');
-        setEditingEventId(event.id);
-        setEditingEventType(event.type);
-        setEditingEventDate(event.date);
-    }}
->
-    Редактировать
-</button>
-<span>
+    <span className="application-event__info">
         {eventLabels[event.type]} — {formatDate(event.date)}
     </span>
-    </>
+
+    <div className="application-event__actions">
+        <button
+            className="app-button app-button--secondary"
+            type="button"
+            onClick={() => {
+                setEditEventError('');
+                setEditingEventId(event.id);
+                setEditingEventType(event.type);
+                setEditingEventDate(event.date);
+            }}
+        >
+            Редактировать
+        </button>
+
+        <button
+            className="app-button app-button--danger"
+            type="button"
+            onClick={() => onDeleteEvent(event.id)}
+        >
+            Удалить
+        </button>
+    </div>
+</>
 ) :  (
     <span>
         {eventLabels[event.type]} — {formatDate(event.date)}
@@ -224,12 +251,7 @@ if (editingEventDate > today) {
         </li>
     ))}
 </ul>
-{editingEventId === null && isAddingEvent === false && (<button
-    type="button"
-    onClick={() => setIsAddingEvent(true)}
->
-    Добавить событие
-</button>) }
+    </div>
 {isAddingEvent && (
     <div>
         <h4>Новое событие</h4>
@@ -250,6 +272,7 @@ if (editingEventDate > today) {
 />
 {addEventError && <p role="alert">{addEventError}</p>}
 <button
+    className="app-button app-button--primary"
     type="button"
     onClick={() => {
         if(!isValidDate(eventDate)) {
@@ -274,6 +297,7 @@ if (editingEventDate > today) {
     Сохранить событие
 </button>
 <button
+className="app-button app-button--secondary"
 type="button"
 onClick={() => {
     resetAddEventForm();
@@ -290,7 +314,14 @@ onClick={() => {
 )}
             {!isEditing && (
     <>
-        <button
+    <div className="application-card__actions">
+        {editingEventId === null && isAddingEvent === false && (<button
+            className="app-button app-button--primary"
+            type="button"
+            onClick={() => setIsAddingEvent(true)}
+            >Добавить событие</button>) }
+        <button 
+            className="app-button app-button--danger"
             type="button"
             onClick={() => onDelete(application.id)
             }
@@ -299,6 +330,7 @@ onClick={() => {
         </button>
 
         <button
+            className="app-button app-button--secondary"
             type="button"
             onClick={() => {
             setCompany(application.company);
@@ -312,6 +344,7 @@ onClick={() => {
         >
             Редактировать
         </button>
+        </div>
     </>
 )}
         </div>

@@ -142,8 +142,9 @@ export const ApplicationStats = ({
             onReset={handleResetPeriod}
             />
             {isValidPeriod && (
-                <section>
+                <section className="application-stats__period">
                     <h3>Аналитика за период</h3>
+                    <div className="application-stats__period-cards">
                     <StatCard
                     label="Откликов за период"
                     value={periodApplications.length}
@@ -201,6 +202,8 @@ export const ApplicationStats = ({
                         : `${interviewStats.final.conversion.toFixed(1)}%`
                     }
                     />
+                    </div>
+                    <div className="application-stats__period-chart">
             <ResponsiveContainer width="100%" height={300}>
                <LineChart data={periodWeeklyData}>
                 <CartesianGrid strokeDasharray="3 3" />
@@ -221,9 +224,22 @@ export const ApplicationStats = ({
                    dot={true}
                    strokeWidth={3}
                 />
-                <Tooltip />
+                <Tooltip 
+                contentStyle={{
+                    backgroundColor: "var(--color-bg-tertiary)",
+                    border: "1px solid var(--color-border)",
+                    borderRadius: "8px"
+                }}
+                labelStyle={{
+                    color: "var(--color-accent)"
+                }}
+                itemStyle={{
+                    color: "var(--color-text-primary)"
+                }}
+                />
                </LineChart>
             </ResponsiveContainer>
+            </div>
                 </section>
             )}
 
@@ -271,7 +287,8 @@ export const ApplicationStats = ({
                     ) : (
             <ResponsiveContainer width="100%" height={300}>
                 <PieChart>
-                    <Tooltip formatter={(value) => {
+                    <Tooltip 
+                        formatter={(value) => {
                         const percentage = applications.length === 0
                          ? 0
                          : (Number(value) / applications.length) * 100;
@@ -302,7 +319,9 @@ export const ApplicationStats = ({
                             textAnchor="middle"
                             dominantBaseline="middle"
                             fontSize={24}
-                            fontWeight="bold">
+                            fontWeight="bold"
+                            fill="var(--color-text-primary)"
+                            >
                             {applications.length}
                             </text>
                             <text x={cx}
@@ -310,7 +329,7 @@ export const ApplicationStats = ({
                              textAnchor="middle"
                              dominantBaseline="middle"
                              fontSize={12}
-                             fill="#6B7280">Всего откликов</text>
+                             fill="var(--color-text-secondary)">Всего откликов</text>
                               </g>
                               )
                     }}/>
@@ -339,7 +358,19 @@ export const ApplicationStats = ({
                    dot={true}
                    strokeWidth={3}
                 />
-                <Tooltip />
+                <Tooltip 
+                contentStyle={{
+                    backgroundColor: "var(--color-bg-tertiary)",
+                    border: "1px solid var(--color-border)",
+                    borderRadius: "8px"
+                }}
+                labelStyle={{
+                    color: "var(--color-accent)"
+                }}
+                itemStyle={{
+                    color: "var(--color-text-primary)"
+                }}    
+                />
                </LineChart>
             </ResponsiveContainer>
         </div>

@@ -1,14 +1,18 @@
+.period-filter__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 .period-filter button.active {
-    background-color: #2563eb;
-    color: white;
-    border-color: #2563eb;
+    background: var(--color-accent-muted);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+.period-filter__date-input {
+    padding: 6px 8px;
+    font-size: 13px;
 }
 
-.period-filter button {
-    padding: 8px 14px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    cursor: pointer;
-    background-color: white;
-    transition: background-color 0.2s ease;
+[data-theme="light"] .period-filter label {
+    color: var(--color-text-primary);
 }
