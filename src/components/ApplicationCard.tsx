@@ -8,6 +8,7 @@ import { eventLabels } from "../utils/applicationEventLabels";
 import { getLocalDate } from "../utils/getLocalDate";
 import { MIN_YEAR } from "../constants/dateConstants";
 import { isPendingTooLong } from "../utils/applicationStats";
+import "./ApplicationCard.css";
 
 interface ApplicationCardProps {
     application: Application;

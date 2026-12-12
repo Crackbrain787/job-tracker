@@ -1,6 +1,7 @@
 import type { Application } from "./types/application";
 import { ApplicationCard } from "./components/ApplicationCard";
 import type { ApplicationEvent, ApplicationEventType } from "./types/applicationEvent";
+import "./ApplicationList.css";
 
 interface ApplicationListProps {
     applications: Application[];

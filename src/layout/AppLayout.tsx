@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
+import "./AppLayout.css";
 
 interface AppLayoutProps {
     children: React.ReactNode;

@@ -1,3 +1,4 @@
+import "./ApplicationFilter.css"
 import type { ApplicationFilterValue } from "../types/application";
 
 interface ApplicationFilterProps {

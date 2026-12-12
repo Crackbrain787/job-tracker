@@ -26,6 +26,7 @@ import type { PeriodType } from "../utils/getDateRange";
 import { getDateRange } from "../utils/getDateRange";
 import type { ApplicationEvent} from "../types/applicationEvent";
 import { filterEventsByDate, getInterviewStats } from "../utils/applicationEventStats";
+import "./ApplicationStats.css";
 
 interface ApplicationStatsProps {
     applications: Application[];

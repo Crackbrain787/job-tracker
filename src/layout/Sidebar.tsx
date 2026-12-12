@@ -1,3 +1,5 @@
+import "./Sidebar.css";
+
 interface SidebarProps {
     isCollapsed: boolean;
     onToggle: () => void;
@@ -27,7 +29,7 @@ export const Sidebar = ({ isCollapsed, onToggle, theme, onThemeToggle }: Sidebar
                 </button>
             </nav>
             <div className="sidebar__bottom">
-                <div className=".sidebar__settings">
+                <div className="sidebar__settings">
                     <h3 className="sidebar__settings-title">
                         Настройки
                     </h3>
