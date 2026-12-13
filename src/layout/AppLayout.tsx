@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
+import { Routes, Route } from "react-router-dom";
+import ApplicationsPage from "../pages/ApplicationsPage";
+import LanguagePage from "../pages/LanguagePage";
+
 import "./AppLayout.css";
 
-interface AppLayoutProps {
-    children: React.ReactNode;
-}
-
-function AppLayout({ children }: AppLayoutProps) {
+function AppLayout() {
 
     const [isCollapsed, setIsCollapsed] = useState(false);
 
@@ -28,7 +28,10 @@ return (
                 <Header/>
 
                 <div className="page-content">
-                    {children}
+                    <Routes>
+                        <Route path="/" element={<ApplicationsPage />}/>
+                        <Route path="/settings/language" element={<LanguagePage />} />
+                    </Routes>
                 </div>
             </main>
         </div>

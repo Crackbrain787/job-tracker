@@ -1,5 +1,6 @@
 import "./ApplicationFilter.css"
 import type { ApplicationFilterValue } from "../types/application";
+import { useTranslation } from "react-i18next";
 
 interface ApplicationFilterProps {
     value: ApplicationFilterValue;
@@ -11,16 +12,18 @@ interface FilterOption {
     label: string
 }
 
-const filterOptions: FilterOption[] = [
-    { value: 'all', label: 'Все' },
-    { value: 'pending', label: 'Отклики' },
-    { value: 'invitation', label: 'Приглашения' },
-    { value: 'rejected', label: 'Отказы' },
-    {value: 'noResponse', label: 'Нет ответа'}
-];
-
-
 export const ApplicationFilter = ({ value, onChange}: ApplicationFilterProps) => {
+
+   const { t } = useTranslation();
+
+   const filterOptions: FilterOption[] = [
+    { value: 'all', label: t("filters.all") },
+    { value: 'pending', label: t("filters.pending") },
+    { value: 'invitation', label: t("filters.invitation") },
+    { value: 'rejected', label: t("filters.rejected") },
+    { value: 'noResponse', label: t("filters.noResponse") }
+   ];
+
     return (
         <div>
             {filterOptions.map(option => {

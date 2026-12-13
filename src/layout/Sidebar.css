@@ -141,8 +141,9 @@
     color: var(--color-text-primary);
 }
 
-.sidebar__language:active {
+.sidebar__language--active {
     background: var(--color-accent-muted);
+    border-color: var(--color-accent-muted);
     color: var(--color-accent);
 }
 

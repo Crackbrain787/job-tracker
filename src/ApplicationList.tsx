@@ -2,6 +2,7 @@ import type { Application } from "./types/application";
 import { ApplicationCard } from "./components/ApplicationCard";
 import type { ApplicationEvent, ApplicationEventType } from "./types/applicationEvent";
 import "./ApplicationList.css";
+import { useTranslation } from "react-i18next";
 
 interface ApplicationListProps {
     applications: Application[];
@@ -15,15 +16,18 @@ interface ApplicationListProps {
     onUpdateEvent: (updatedEvent: ApplicationEvent) => void;
 }
 export const ApplicationList = ({applications, onDelete, onUpdate, totalApplicationsCount, searchQuery, events, onAddEvent, onDeleteEvent, onUpdateEvent}: ApplicationListProps) => {
+
+    const { t } = useTranslation();
+
     if (applications.length === 0) {
     if (totalApplicationsCount === 0) {
-        return <p>Откликов пока нет. Откликайся живее! Эйчарки не ждут!</p>;
+        return <p>{t("emptyStates.noApplications")}</p>;
     }
     if (searchQuery.trim() !== '') {
-    return <p>По вашему запросу ничего не найдено.</p>;
+    return <p>{t("emptyStates.noSearchResults")}</p>;
 }
 
-    return <p>По выбранному фильтру откликов нет.</p>;
+    return <p>{t("emptyStates.noFilteredApplications")}</p>;
 }
     return (
         <div className="application-list">

@@ -1,4 +1,6 @@
 import "./Sidebar.css";
+import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 interface SidebarProps {
     isCollapsed: boolean;
@@ -8,6 +10,9 @@ interface SidebarProps {
 }
 
 export const Sidebar = ({ isCollapsed, onToggle, theme, onThemeToggle }: SidebarProps) => {
+
+    const { t } = useTranslation();
+
     return (
         <aside className={isCollapsed ? "sidebar sidebar--collapsed" : "sidebar"}>
             <div className="sidebar__brand">
@@ -20,29 +25,39 @@ export const Sidebar = ({ isCollapsed, onToggle, theme, onThemeToggle }: Sidebar
             </div>
 
             <nav className="sidebar__nav">
-                <button 
-                className="sidebar__nav-item sidebar__nav-item--active"
-                type="button"
-                title="Главная">
+                <NavLink 
+                className={({ isActive }) =>
+                    isActive
+                        ? "sidebar__nav-item sidebar__nav-item--active"
+                        : "sidebar__nav-item"
+                }
+                to="/"
+                end
+                title={t("sidebar.home")}>
                     <span className="sidebar__nav-icon">⌂</span>
-                    <span className="sidebar__nav-label">Главная</span>
-                </button>
+                    <span className="sidebar__nav-label">{t("sidebar.home")}</span>
+                </NavLink>
             </nav>
             <div className="sidebar__bottom">
                 <div className="sidebar__settings">
                     <h3 className="sidebar__settings-title">
-                        Настройки
+                        {t("sidebar.settings")}
                     </h3>
-                    <button 
-                    className="sidebar__language"
-                    type="button"
-                    title="Язык"
+                    <NavLink 
+                    className={({ isActive }) =>
+                        isActive
+                            ? "sidebar__language sidebar__language--active"
+                            : "sidebar__language"
+                    }
+                    to="/settings/language"
+                    end
+                    title={t("sidebar.language")}
                     >
                         <span className="sidebar__language-icon">文</span>
-                        <span className="sidebar__language-label">Язык</span>
-                    </button>
+                        <span className="sidebar__language-label">{t("sidebar.language")}</span>
+                    </NavLink>
                 <div className="sidebar__theme">
-                    <span className="sidebar__theme-label">{isCollapsed ? "" : "Тема"}</span>
+                    <span className="sidebar__theme-label">{isCollapsed ? "" : t("sidebar.theme")}</span>
                     <button
                     type="button"
                     className="sidebar__theme-toggle"
@@ -50,7 +65,7 @@ export const Sidebar = ({ isCollapsed, onToggle, theme, onThemeToggle }: Sidebar
                     >
                         {isCollapsed
                             ? (theme === "dark" ? "☀" : "☾")
-                            : (theme === "dark" ? "Светлая" : "Тёмная")
+                            : (theme === "dark" ? t("sidebar.light") : 	t("sidebar.dark"))
                         }
                     </button>
                 </div>

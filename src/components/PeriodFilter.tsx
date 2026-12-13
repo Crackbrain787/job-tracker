@@ -1,6 +1,7 @@
 import type { PeriodType } from "../utils/getDateRange";
 import "./PeriodFilter.css";
 import { getLocalDate } from "../utils/getLocalDate";
+import { useTranslation } from "react-i18next";
 
 interface PeriodFilterProps {
     startDate: string;
@@ -14,6 +15,8 @@ interface PeriodFilterProps {
 
 export const PeriodFilter = ({startDate, endDate,  onStartDateChange, onEndDateChange, onPeriodChange, selectedPeriod, onReset}: PeriodFilterProps) => {
 
+    const { t } = useTranslation();
+
     const maxDate = getLocalDate();
 
     const isInvalidRange = startDate && endDate && startDate > endDate;
@@ -24,37 +27,37 @@ export const PeriodFilter = ({startDate, endDate,  onStartDateChange, onEndDateC
                 <button className={`app-button app-button--secondary ${selectedPeriod === "7days" ? "active" : ""}`} 
                 type="button" 
                 onClick={() => onPeriodChange("7days") }>
-                    7 дней
+                    {t("periodFilter.last7Days")}
                 </button>
                 <button className={`app-button app-button--secondary ${selectedPeriod === "14days" ? "active" : ""}`}
                 type="button" 
                 onClick={() => onPeriodChange("14days")}>
-                    14 дней
+                    {t("periodFilter.last14Days")}
                 </button>
                 <button className={`app-button app-button--secondary ${selectedPeriod === "30days" ? "active" : ""}`} 
                 type="button" 
                 onClick={() => onPeriodChange("30days")}>
-                    30 дней
+                    {t("periodFilter.last30Days")}
                 </button>
                 <button className={`app-button app-button--secondary ${selectedPeriod === "currentMonth" ? "active" : ""}`} 
                 type="button" 
                 onClick={() => onPeriodChange("currentMonth")}>
-                    Текущий месяц
+                    {t("periodFilter.currentMonth")}
                 </button>
                 <button className={`app-button app-button--secondary ${selectedPeriod === "previousMonth" ? "active" : ""}`}
                 type="button" 
                 onClick={() => onPeriodChange("previousMonth")}>
-                    Предыдущий месяц
+                    {t("periodFilter.previousMonth")}
                 </button>
             </div>
                 <button 
                 className="app-button app-button--secondary"
                 type="button" 
                 onClick={onReset}>
-                    Сбросить период
+                    {t("periodFilter.reset")}
                 </button>
            <label>
-            Начало периода
+            {t("periodFilter.startDate")}
             <input
             className="period-filter__date-input"
             max={maxDate} 
@@ -63,7 +66,7 @@ export const PeriodFilter = ({startDate, endDate,  onStartDateChange, onEndDateC
             onChange={(event) => onStartDateChange(event.target.value)} />
            </label>
            <label>
-            Конец периода
+            {t("periodFilter.endDate")}
             <input
             className="period-filter__date-input"
             max={maxDate} 
@@ -72,7 +75,7 @@ export const PeriodFilter = ({startDate, endDate,  onStartDateChange, onEndDateC
             onChange={(event) => onEndDateChange(event.target.value)} />
            </label>
            {isInvalidRange && (
-              <p>Дата начала не может быть позже даты окончания</p>
+              <p>{t("periodFilter.invalidRange")}</p>
             )}
         </div>
     )

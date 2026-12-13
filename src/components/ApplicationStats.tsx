@@ -28,6 +28,8 @@ import type { ApplicationEvent} from "../types/applicationEvent";
 import { filterEventsByDate, getInterviewStats } from "../utils/applicationEventStats";
 import "./ApplicationStats.css";
 
+import { useTranslation } from "react-i18next";
+
 interface ApplicationStatsProps {
     applications: Application[];
     events: ApplicationEvent[];
@@ -36,6 +38,20 @@ interface ApplicationStatsProps {
 export const ApplicationStats = ({
     applications, events
 }: ApplicationStatsProps) => {
+
+    const { t, i18n } = useTranslation();
+
+    const localeMap: Record<string, string> = {
+    ru: "ru-RU",
+    en: "en-GB",
+    be: "be-BY",
+    kk: "kk-KZ",
+    zh: "zh-CN",
+    et: "et-EE"
+    };
+
+    const currentLocale = localeMap[i18n.resolvedLanguage ?? "ru"] ?? "ru-RU";
+
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
     const [selectedPeriod, setSelectedPeriod] = useState<PeriodType | null>(null);
@@ -86,10 +102,10 @@ export const ApplicationStats = ({
     const formattedInvitationConversion = `${invitationConversion.toFixed(1)}%`;
 
     const chartData = [
-        {name: "Ожидают ответа", value: getApplicationCount(applications, "pending") - getPendingApplicationCount(applications, 3)},
-        {name: "Нет ответа", value: getPendingApplicationCount(applications, 3)},
-        {name: "Приглашения", value: getApplicationCount(applications, "invitation")},
-        {name: "Отказы", value: getApplicationCount(applications, "rejected")}
+        {name: t("statistics.waitingForResponse"), value: getApplicationCount(applications, "pending") - getPendingApplicationCount(applications, 3)},
+        {name: t("statistics.noResponse"), value: getPendingApplicationCount(applications, 3)},
+        {name: t("statistics.invitations"), value: getApplicationCount(applications, "invitation")},
+        {name: t("	statistics.rejections"), value: getApplicationCount(applications, "rejected")}
     ];
     const weeklyData = getWeeklyApplicationsData(applications);
     const periodWeeklyData = getWeeklyApplicationsData(periodApplications);
@@ -125,7 +141,7 @@ export const ApplicationStats = ({
 
     return (
         <div className="application-stats">
-            <h2>Статистика</h2>
+            <h2>{t("statistics.title")}</h2>
 
             <PeriodFilter 
             startDate={startDate}
@@ -144,62 +160,62 @@ export const ApplicationStats = ({
             />
             {isValidPeriod && (
                 <section className="application-stats__period">
-                    <h3>Аналитика за период</h3>
+                    <h3>{t("statistics.periodAnalytics")}</h3>
                     <div className="application-stats__period-cards">
                     <StatCard
-                    label="Откликов за период"
+                    label={t("statistics.applicationsForPeriod")}
                     value={periodApplications.length}
                     />
                     <StatCard
-                    label="Приглашений за период"
+                    label={t("statistics.invitationsForPeriod")}
                     value={getApplicationCount(periodApplications, "invitation")}
                     />
                     <StatCard
-                    label="Отказов за период"
+                    label={t("statistics.rejectionsForPeriod")}
                     value={getApplicationCount(periodApplications, "rejected")}
                     />
                     <StatCard
-                    label="Приглашения на HR"
+                    label={t("statistics.hrInvitations")}
                     value={interviewStats.hr.invited}
                     />
                     <StatCard
-                    label="Завершённые HR-собеседования"
+                    label={t("statistics.completedHrInterviews")}
                     value={interviewStats.hr.completed}
                     />
                     <StatCard
-                    label="Конверсия HR"
+                    label={t("statistics.hrConversion")}
                     displayValue={interviewStats.hr.conversion === null 
-                        ? "Нет данных" 
+                        ? t("statistics.noData") 
                         : `${interviewStats.hr.conversion.toFixed(1)}%`
                     }
                     />
                     <StatCard
-                    label="Приглашения на техничку"
+                    label={t("statistics.technicalInvitations")}
                     value={interviewStats.technical.invited}
                     />
                     <StatCard
-                    label="Завершённые технические собеседования"
+                    label={t("statistics.completedTechnicalInterviews")}
                     value={interviewStats.technical.completed}
                     />
                     <StatCard
-                    label="Конверсия технического собеседования"
+                    label={t("statistics.technicalConversion")}
                     displayValue={interviewStats.technical.conversion === null 
-                        ? "Нет данных" 
+                        ? t("statistics.noData") 
                         : `${interviewStats.technical.conversion.toFixed(1)}%`
                     }
                     />
                     <StatCard
-                    label="Приглашения на финальное интервью"
+                    label={t("statistics.finalInterviewInvitations")}
                     value={interviewStats.final.invited}
                     />
                     <StatCard
-                    label="Завершённые финальные интервью"
+                    label={t("statistics.completedFinalInterviews")}
                     value={interviewStats.final.completed}
                     />
                     <StatCard
-                    label="Конверсия финальных интервью"
+                    label={t("statistics.finalInterviewConversion")}
                     displayValue={interviewStats.final.conversion === null 
-                        ? "Нет данных" 
+                        ? t("statistics.noData") 
                         : `${interviewStats.final.conversion.toFixed(1)}%`
                     }
                     />
@@ -210,7 +226,7 @@ export const ApplicationStats = ({
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="week" 
                 tickFormatter={(value) => 
-                    new Date(`${value}T00:00:00`).toLocaleDateString("ru-RU", {
+                    new Date(`${value}T00:00:00`).toLocaleDateString(currentLocale, {
                       day: "numeric",
                       month: "short"
                    }) 
@@ -221,7 +237,7 @@ export const ApplicationStats = ({
                    type="monotone"
                    dataKey="count"
                    stroke="#3B82F6"
-                   name="Количество откликов"
+                   name={t("statistics.applicationsCount")}
                    dot={true}
                    strokeWidth={3}
                 />
@@ -246,12 +262,12 @@ export const ApplicationStats = ({
 
             <div className="stats-list">
                 <StatCard
-                    label="Всего заявок"
+                    label={t("statistics.totalApplications")}
                     value={applications.length}
                 />
 
                 <StatCard
-                    label="Ожидают ответа"
+                    label={t("statistics.waitingForResponse")}
                     value={
                         getApplicationCount(applications, "pending") -
                         getPendingApplicationCount(applications, 3)
@@ -259,32 +275,32 @@ export const ApplicationStats = ({
                 />
 
                 <StatCard
-                    label="Приглашений"
+                    label={t("statistics.invitations")}
                     value={invitationCount}
                     percentage={formattedInvitationRate}
                 />
 
                 <StatCard
-                    label="Нет ответа"
+                    label={t("statistics.noResponse")}
                     value={getPendingApplicationCount(applications, 3)}
                 />
 
                 <StatCard
-                    label="Отказов"
+                    label={t("statistics.rejections")}
                     value={rejectedCount}
                     percentage={formattedRejectedRate}
                 />
                 <StatCard
-                    label="Конверсия в приглашения"
+                    label={t("statistics.invitationConversion")}
                     displayValue={formattedInvitationConversion}
                 />
                 <StatCard
-                    label="Конверсия в приглашения за период"
+                    label={t("statistics.invitationConversionForPeriod")}
                     displayValue={formattedPeriodInvitationConversion}
                 />
             </div>
             {applications.length === 0 ? (
-                <p>Пока нет данных</p>
+                <p>{t("statistics.noStatisticsData")}</p>
                     ) : (
             <ResponsiveContainer width="100%" height={300}>
                 <PieChart>
@@ -330,7 +346,7 @@ export const ApplicationStats = ({
                              textAnchor="middle"
                              dominantBaseline="middle"
                              fontSize={12}
-                             fill="var(--color-text-secondary)">Всего откликов</text>
+                             fill="var(--color-text-secondary)">{t("statistics.totalApplicationsChart")}</text>
                               </g>
                               )
                     }}/>
@@ -344,7 +360,7 @@ export const ApplicationStats = ({
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="week" 
                 tickFormatter={(value) => 
-                    new Date(`${value}T00:00:00`).toLocaleDateString("ru-RU", {
+                    new Date(`${value}T00:00:00`).toLocaleDateString(currentLocale, {
                       day: "numeric",
                       month: "short"
                    }) 
@@ -355,7 +371,7 @@ export const ApplicationStats = ({
                    type="monotone"
                    dataKey="count"
                    stroke="#3B82F6"
-                   name="Количество откликов"
+                   name={t("statistics.applicationsCount")}
                    dot={true}
                    strokeWidth={3}
                 />
