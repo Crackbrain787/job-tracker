@@ -105,7 +105,7 @@ export const ApplicationStats = ({
         {name: t("statistics.waitingForResponse"), value: getApplicationCount(applications, "pending") - getPendingApplicationCount(applications, 3)},
         {name: t("statistics.noResponse"), value: getPendingApplicationCount(applications, 3)},
         {name: t("statistics.invitations"), value: getApplicationCount(applications, "invitation")},
-        {name: t("	statistics.rejections"), value: getApplicationCount(applications, "rejected")}
+        {name: t("statistics.rejections"), value: getApplicationCount(applications, "rejected")}
     ];
     const weeklyData = getWeeklyApplicationsData(applications);
     const periodWeeklyData = getWeeklyApplicationsData(periodApplications);
