@@ -1,75 +1,85 @@
-# React + TypeScript + Vite
+Job Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Веб-приложение для учёта откликов на вакансии, отслеживания этапов отбора и анализа результатов поиска работы.
+https://crackbrain787.github.io/job-tracker/
 
-Currently, two official plugins are available:
+Возможности
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Управление откликами
+Добавление и удаление откликов.
+Отслеживание статусов: ожидание ответа, приглашение, отказ.
+Поиск и фильтрация по компаниям, вакансиям и статусам.
+История взаимодействия с работодателями
+Добавление событий по каждому отклику.
+Отслеживание этапов отбора: HR-интервью, технические и финальные собеседования, получение оффера и другие события.
 
-## React Compiler
+Аналитика
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Статистика откликов, приглашений и отказов.
+Расчёт конверсии.
+Фильтрация статистики по временным периодам.
+Визуализация данных с помощью графиков.
+Импорт и экспорт данных
+Экспорт откликов и истории событий в CSV и Excel.
 
-## Expanding the ESLint configuration
+Интерфейс и настройки
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Поддержка 6 языков.
+Светлая и тёмная темы оформления.
+Адаптация интерфейса для разных размеров экранов.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Хранение данных
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Сохранение данных в localStorage браузера.
+Сохранение данных между перезагрузками страницы.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Скриншоты
 
-```
+### Главная страница
+![Главная страница](docs/screenshots/dashboard.png)
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Аналитика
+![Аналитика](docs/screenshots/analytics.png)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Карточки откликов
+![Карточки откликов](docs/screenshots/applications.jpg)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Выбор языка
+![Выбор языка](docs/screenshots/languages.jpg)
 
-```
+Технологический стек
+
+Язык: TypeScript
+Библиотеки и фреймворки: React 19
+Сборка: Vite
+Маршрутизация: React Router
+Управление локализацией: i18next, react-i18next
+Графики и аналитика: Recharts
+Экспорт данных: ExcelJS
+Стилизация: CSS, CSS-переменные, методология BEM
+Контроль качества: ESLint
+Контроль версий: Git, GitHub
+
+
+Локальный запуск
+
+Для запуска проекта необходим установленный Node.js.
+
+Клонировать репозиторий:
+git clone https://github.com/Crackbrain787/job-tracker.git
+
+Перейти в директорию проекта:
+cd job-tracker
+
+Установить зависимости:
+npm install
+Запустить проект в режиме разработки:
+npm run dev
+После запуска приложение будет доступно по адресу, указанному в терминале (обычно http://localhost:5173).
+
+Особенности реализации
+
+Данные приложений и событий хранятся в localStorage браузера.
+Данные сохраняются при перезагрузке страницы.
+Серверная часть, авторизация и синхронизация между устройствами не реализованы.
+При очистке данных браузера сохранённые записи могут быть потеряны. Рекомендуется периодически создавать резервную копию с помощью экспорта.
